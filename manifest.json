@@ -1,32 +1,31 @@
 {
     "name": "SomoGhiro Audit",
     "short_name": "SomoGhiro",
-    "description": "Sistema de Auditorias",
+    "description": "Sistema de auditorias: checklists, inspeções e relatórios.",
+    "lang": "pt-BR",
+    "id": "/",
     "start_url": "/",
+    "scope": "/",
     "display": "standalone",
-    "background_color": "#121212",
-    "theme_color": "#121212",
+    "background_color": "#0f172a",
+    "theme_color": "#0f172a",
     "icons": [
         {
-            "src": "img/logo.jpg",
+            "src": "img/icon-192.png",
             "sizes": "192x192",
-            "type": "image/jpeg"
+            "type": "image/png",
+            "purpose": "any"
         },
         {
-            "src": "img/logo.jpg",
+            "src": "img/icon-512.png",
             "sizes": "512x512",
-            "type": "image/jpeg"
+            "type": "image/png",
+            "purpose": "any"
         },
         {
-            "src": "img/logo.jpg",
-            "sizes": "192x192",
-            "type": "image/jpeg",
-            "purpose": "maskable"
-        },
-        {
-            "src": "img/logo.jpg",
+            "src": "img/icon-maskable-512.png",
             "sizes": "512x512",
-            "type": "image/jpeg",
+            "type": "image/png",
             "purpose": "maskable"
         }
     ],

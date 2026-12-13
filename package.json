@@ -1,0 +1,10 @@
+{
+  "name": "somoghiro",
+  "private": true,
+  "scripts": {
+    "generate-icons": "node scripts/generate-icons.mjs",
+    "build": "node scripts/generate-icons.mjs",
+    "prestart": "node scripts/generate-icons.mjs",
+    "start": "npx serve . -s"
+  }
+}
