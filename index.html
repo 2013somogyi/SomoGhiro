@@ -1191,6 +1191,212 @@
     }
   </style>
 
+
+  <style id="somoghiro-checklists-redesign">
+    /* Checklists: hierarquia visual clara, ações identificadas e alvos táteis maiores. */
+    #view-configuracoes { width:100%; max-width:none; }
+    #view-configuracoes > div {
+      width:100%; max-width:none; padding:clamp(14px,2vw,30px)!important;
+      border-radius:24px!important; box-shadow:0 12px 36px rgba(15,23,42,.07)!important;
+    }
+    #view-configuracoes > div > div:first-child {
+      padding:4px 2px 18px; gap:16px;
+    }
+    #view-configuracoes h2 {
+      font-size:clamp(1.35rem,2.4vw,1.8rem);
+      letter-spacing:-.035em; color:#0f172a;
+    }
+    .dark #view-configuracoes h2 { color:#f8fafc; }
+    #view-configuracoes h2:before {
+      content:""; display:inline-block; width:5px; height:1.15em;
+      margin-right:11px; vertical-align:-.15em; border-radius:9px;
+      background:linear-gradient(180deg,#60a5fa,#1d4ed8);
+    }
+    #view-configuracoes #cfg-save-status {
+      display:inline-flex; align-items:center; gap:7px; margin-top:9px;
+      padding:6px 10px; border-radius:999px; background:#eff6ff;
+    }
+    .dark #view-configuracoes #cfg-save-status { background:#172f50; }
+    #view-configuracoes #cfg-save-status:before {
+      content:""; width:7px; height:7px; border-radius:50%; background:currentColor;
+    }
+    #view-configuracoes > div > div:first-child > div:last-child {
+      display:flex; flex-wrap:wrap; gap:9px;
+    }
+    #view-configuracoes #cfg-import-json-btn,
+    #view-configuracoes #cfg-auth-btn,
+    #view-configuracoes #cfg-refresh-btn {
+      min-height:44px; padding:11px 15px!important; border-radius:12px!important;
+      font-size:13px!important; font-weight:850!important; box-shadow:none!important;
+      transition:transform .16s ease,filter .16s ease;
+    }
+    #view-configuracoes #cfg-import-json-btn { background:#0f766e!important; }
+    #view-configuracoes #cfg-auth-btn { background:#1d4ed8!important; }
+    #view-configuracoes #cfg-refresh-btn { border:1px solid #cbd5e1!important; }
+    #view-configuracoes button:hover { filter:brightness(1.04); }
+    #view-configuracoes button:active { transform:translateY(1px); }
+    #view-configuracoes button:focus-visible,
+    #view-configuracoes select:focus-visible,
+    #view-configuracoes input:focus-visible {
+      outline:3px solid rgba(59,130,246,.35); outline-offset:2px;
+    }
+
+    /* Seleção do checklist e meta: bloco de contexto em destaque. */
+    #view-configuracoes > div > .mt-5.grid {
+      margin-top:20px!important; padding:18px!important; gap:15px!important;
+      align-items:end; border-radius:18px!important;
+      background:linear-gradient(135deg,#f1f6ff,#f8fafc)!important;
+      border-color:#d8e4f5!important;
+    }
+    .dark #view-configuracoes > div > .mt-5.grid {
+      background:linear-gradient(135deg,#142640,#111d30)!important;
+      border-color:#2c4362!important;
+    }
+    #view-configuracoes label {
+      display:block; margin-bottom:7px!important; font-size:11px!important;
+      font-weight:900!important; letter-spacing:.07em; text-transform:uppercase;
+    }
+    #view-configuracoes #cfg-checklist-select,
+    #view-configuracoes #cfg-pass-threshold {
+      width:100%; min-height:48px; border-radius:12px!important;
+      border:1px solid #cbd5e1!important; padding:11px 13px!important;
+      font-size:14px!important; font-weight:750!important;
+    }
+    #view-configuracoes #cfg-pass-threshold { max-width:150px; }
+    #view-configuracoes button[onclick="ConfiguracoesModule.openQuestionModal(null)"] {
+      min-height:48px; padding:12px 18px!important; border-radius:12px!important;
+      font-size:14px!important; font-weight:900!important;
+      box-shadow:0 6px 16px rgba(37,99,235,.2)!important;
+    }
+
+    /* Regras de nota como seção expansível, com cabeçalho e cartões uniformes. */
+    #view-configuracoes details {
+      border-radius:18px!important; border:1px solid #dbe4f0!important;
+      background:#f8fafc!important; padding:0!important; overflow:hidden;
+    }
+    .dark #view-configuracoes details {
+      background:#111d30!important; border-color:#2b3d56!important;
+    }
+    #view-configuracoes details summary {
+      min-height:56px; padding:16px 18px!important; gap:12px;
+      font-size:14px!important; font-weight:900!important; cursor:pointer;
+      list-style:none;
+    }
+    #view-configuracoes details summary::-webkit-details-marker { display:none; }
+    #view-configuracoes details summary:after {
+      content:"＋"; margin-left:auto; display:grid; place-items:center;
+      width:27px; height:27px; border-radius:8px; background:#e2eaf7;
+      color:#1d4ed8; font-size:18px;
+    }
+    #view-configuracoes details[open] summary:after { content:"−"; }
+    #view-configuracoes #cfg-rating-rules-grid {
+      padding:0 14px 16px; grid-template-columns:repeat(auto-fit,minmax(165px,1fr))!important;
+    }
+    #view-configuracoes #cfg-rating-rules-grid > div {
+      padding:14px!important; border-radius:14px!important; box-shadow:0 2px 8px rgba(15,23,42,.04);
+    }
+    #view-configuracoes #cfg-rating-rules-grid select {
+      min-height:42px; border-radius:10px!important; padding:9px 10px!important;
+    }
+
+    /* Lista de questões: cartões com leitura em primeiro plano e ações agrupadas. */
+    #view-configuracoes #cfg-questions-list {
+      margin-top:22px!important; gap:12px!important;
+    }
+    #view-configuracoes #cfg-questions-list:before {
+      content:"Questões do checklist"; display:block; padding:0 2px 3px;
+      color:#0f172a; font-size:17px; font-weight:950; letter-spacing:-.02em;
+    }
+    .dark #view-configuracoes #cfg-questions-list:before { color:#f8fafc; }
+    #view-configuracoes #cfg-questions-list > div:not(.cfg-question-empty) {
+      padding:18px!important; border-radius:17px!important;
+      border-color:#dbe4f0!important; box-shadow:0 3px 12px rgba(15,23,42,.035);
+      transition:border-color .16s ease,box-shadow .16s ease;
+    }
+    #view-configuracoes #cfg-questions-list > div:not(.cfg-question-empty):hover {
+      border-color:#9bb8e8!important; box-shadow:0 7px 20px rgba(37,99,235,.08);
+    }
+    .dark #view-configuracoes #cfg-questions-list > div:not(.cfg-question-empty) {
+      border-color:#30435e!important; background:#111d30!important;
+    }
+    #view-configuracoes #cfg-questions-list > div > div:first-child {
+      flex:1 1 440px; min-width:0; gap:9px!important;
+    }
+    #view-configuracoes #cfg-questions-list > div > div:first-child > div:first-child {
+      gap:7px!important; align-items:center;
+    }
+    #view-configuracoes #cfg-questions-list > div > div:first-child > p {
+      margin-top:4px; color:#172554; font-size:15px!important;
+      line-height:1.5; font-weight:850!important;
+    }
+    .dark #view-configuracoes #cfg-questions-list > div > div:first-child > p { color:#eff6ff; }
+    #view-configuracoes #cfg-questions-list > div > div:first-child > div:last-child {
+      gap:7px 16px!important; padding-top:5px!important;
+    }
+    #view-configuracoes #cfg-questions-list > div > div:first-child > div:last-child p {
+      line-height:1.45; overflow-wrap:anywhere;
+    }
+    #view-configuracoes #cfg-questions-list > div > div:last-child {
+      display:flex; flex-wrap:wrap; align-items:center; gap:7px!important;
+      padding-top:12px; border-top:1px solid #edf2f7;
+    }
+    .dark #view-configuracoes #cfg-questions-list > div > div:last-child { border-color:#2b3d56; }
+    #view-configuracoes .cfg-question-move,
+    #view-configuracoes .cfg-question-edit,
+    #view-configuracoes .cfg-question-toggle,
+    #view-configuracoes .cfg-question-delete {
+      display:inline-flex; justify-content:center; align-items:center; gap:6px;
+      min-height:42px; padding:9px 13px; border-radius:11px;
+      font-size:12px; line-height:1.2; font-weight:900;
+      border:1px solid transparent; transition:background .16s,border-color .16s;
+    }
+    #view-configuracoes .cfg-question-move {
+      background:#f1f5f9; border-color:#dbe3ed; color:#334155;
+    }
+    #view-configuracoes .cfg-question-move:disabled { opacity:.32; cursor:not-allowed; }
+    #view-configuracoes .cfg-question-edit {
+      color:#fff; background:#1d4ed8; border-color:#1d4ed8;
+    }
+    #view-configuracoes .cfg-question-toggle {
+      color:#334155; background:#fff; border-color:#cbd5e1;
+    }
+    #view-configuracoes .cfg-question-delete {
+      color:#b42318; background:#fff5f5; border-color:#fecaca;
+    }
+    .dark #view-configuracoes .cfg-question-move { color:#dbeafe; background:#1c3150; border-color:#385273; }
+    .dark #view-configuracoes .cfg-question-edit { color:#fff; background:#2456c5; border-color:#3972e8; }
+    .dark #view-configuracoes .cfg-question-toggle { color:#dbeafe; background:#172337; border-color:#40536d; }
+    .dark #view-configuracoes .cfg-question-delete { color:#fecaca; background:#3b2028; border-color:#71313d; }
+
+    @media(max-width:640px) {
+      #view-configuracoes > div { padding:13px!important; border-radius:18px!important; }
+      #view-configuracoes > div > div:first-child { gap:13px; }
+      #view-configuracoes > div > div:first-child > div:last-child {
+        display:grid; grid-template-columns:1fr; width:100%;
+      }
+      #view-configuracoes > div > div:first-child > div:last-child button { width:100%; }
+      #view-configuracoes > div > .mt-5.grid { padding:12px!important; }
+      #view-configuracoes #cfg-pass-threshold { max-width:none; }
+      #view-configuracoes button[onclick="ConfiguracoesModule.openQuestionModal(null)"] { width:100%; }
+      #view-configuracoes #cfg-rating-rules-grid { grid-template-columns:1fr!important; }
+      #view-configuracoes #cfg-questions-list > div:not(.cfg-question-empty) { padding:13px!important; }
+      #view-configuracoes #cfg-questions-list > div > div:last-child {
+        display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%;
+      }
+      #view-configuracoes .cfg-question-move,
+      #view-configuracoes .cfg-question-edit,
+      #view-configuracoes .cfg-question-toggle,
+      #view-configuracoes .cfg-question-delete { width:100%; min-height:44px; }
+      #view-configuracoes .cfg-question-move span { display:inline; }
+    }
+    @media(min-width:900px) {
+      #view-configuracoes > div > .mt-5.grid { grid-template-columns:minmax(0,2fr) minmax(160px,.7fr) auto; }
+      #view-configuracoes #cfg-questions-list > div > div:last-child {
+        justify-content:flex-end; padding-top:0; border-top:0;
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-full flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
 
@@ -6816,11 +7022,11 @@
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                <button type="button" onclick="ConfiguracoesModule.moveQuestion(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold disabled:opacity-30">↑</button>
-                <button type="button" onclick="ConfiguracoesModule.moveQuestion(${idx}, 1)" ${idx === chk.questoes.length - 1 ? "disabled" : ""} class="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold disabled:opacity-30">↓</button>
-                <button type="button" onclick="ConfiguracoesModule.openQuestionModal(${idx})" class="px-3.5 py-2.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-sm font-bold">Editar</button>
-                <button type="button" onclick="ConfiguracoesModule.toggleQuestionActive(${idx})" class="px-3.5 py-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold">${q.ativa !== false ? "Desativar" : "Ativar"}</button>
-                <button type="button" onclick="ConfiguracoesModule.deleteQuestion(${idx})" class="px-3.5 py-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-sm font-bold">Excluir</button>
+                <button type="button" title="Mover questão para cima" aria-label="Mover questão para cima" onclick="ConfiguracoesModule.moveQuestion(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="cfg-question-move">↑ <span>Subir</span></button>
+                <button type="button" title="Mover questão para baixo" aria-label="Mover questão para baixo" onclick="ConfiguracoesModule.moveQuestion(${idx}, 1)" ${idx === chk.questoes.length - 1 ? "disabled" : ""} class="cfg-question-move">↓ <span>Descer</span></button>
+                <button type="button" onclick="ConfiguracoesModule.openQuestionModal(${idx})" class="cfg-question-edit">Editar questão</button>
+                <button type="button" onclick="ConfiguracoesModule.toggleQuestionActive(${idx})" class="cfg-question-toggle">${q.ativa !== false ? "Desativar" : "Ativar"}</button>
+                <button type="button" onclick="ConfiguracoesModule.deleteQuestion(${idx})" class="cfg-question-delete">Excluir</button>
               </div>
             </div>`;
         }).join("");
