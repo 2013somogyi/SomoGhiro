@@ -1069,6 +1069,128 @@
     @media(prefers-reduced-motion:reduce) { #view-auditoria .audit-line-option, #view-auditoria .audit-global-action { transition:none; } }
   </style>
 
+
+  <style id="somoghiro-responsive-width-fix">
+    /* Correção de largura: reduzir o excesso de padding acumulado nos níveis internos. */
+    @media (max-width: 767px) {
+      body > main {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 8px 4px 24px !important;
+        margin-inline: auto !important;
+        flex: 1 0 auto;
+      }
+      #view-auditoria,
+      #view-auditoria > #audit-setup-container {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+      }
+      #view-auditoria > #audit-setup-container {
+        margin: 0 !important;
+        padding: 8px 5px !important;
+        border-radius: 16px !important;
+      }
+      #view-auditoria #audit-setup-container > div:first-child {
+        padding: 17px 11px 15px !important;
+      }
+      #view-auditoria #form-audit-setup {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 13px 3px 17px !important;
+      }
+      #view-auditoria #setup-linhas-wrapper {
+        width: 100% !important;
+        padding: 10px 5px !important;
+        border-radius: 16px !important;
+      }
+      #view-auditoria #setup-linhas-grouped-container {
+        width: 100% !important;
+        gap: 9px !important;
+      }
+      #view-auditoria #setup-linhas-grouped-container > div,
+      #view-auditoria .audit-area-card {
+        min-width: 0 !important;
+        width: 100% !important;
+        margin-top: 8px !important;
+        padding: 10px 7px !important;
+      }
+      #view-auditoria .audit-area-heading { gap: 8px !important; }
+      #view-auditoria .audit-area-actions { width: 100% !important; }
+      #view-auditoria .audit-area-actions button {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        padding-inline: 7px !important;
+        white-space: normal;
+      }
+      #view-auditoria .audit-line-grid {
+        grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)) !important;
+        gap: 7px !important;
+        padding-top: 10px !important;
+      }
+      #view-auditoria .audit-line-option {
+        min-width: 0 !important;
+        min-height: 50px !important;
+        padding: 7px 4px !important;
+        gap: 6px !important;
+        font-size: 13px !important;
+      }
+      #view-auditoria .audit-selection-summary { padding: 12px !important; }
+    }
+
+    /* Tablet e desktop: usar a largura de trabalho disponível sem cards estreitos. */
+    @media (min-width: 768px) {
+      body > main {
+        width: 100% !important;
+        max-width: 1760px !important;
+        padding: 22px clamp(16px, 2.4vw, 40px) 42px !important;
+      }
+      #view-auditoria,
+      #view-auditoria > #audit-setup-container {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+      }
+      #view-auditoria > #audit-setup-container {
+        margin-inline: 0 !important;
+        padding: clamp(18px, 2.2vw, 34px) !important;
+      }
+      #view-auditoria #form-audit-setup {
+        width: 100% !important;
+        padding: 24px clamp(12px, 2vw, 28px) 28px !important;
+      }
+      #view-auditoria #setup-linhas-wrapper {
+        width: 100% !important;
+        padding: clamp(14px, 1.8vw, 24px) !important;
+      }
+      #view-auditoria #setup-linhas-grouped-container {
+        width: 100% !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+      }
+      #view-auditoria .audit-area-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 14px !important;
+      }
+      #view-auditoria .audit-line-grid {
+        grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)) !important;
+        gap: 9px !important;
+      }
+      #view-auditoria .audit-line-option {
+        min-height: 50px !important;
+        font-size: 13px !important;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      #view-auditoria #setup-linhas-grouped-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 18px !important;
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-full flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
 
