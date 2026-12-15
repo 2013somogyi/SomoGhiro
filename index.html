@@ -636,6 +636,118 @@
       }
     }
 
+  
+    /* ================================================================
+       RESPONSIVIDADE 2.0 — aproveitamento real da largura disponível
+       Mobile-first, com expansão progressiva para tablet e desktop.
+       ================================================================ */
+    main {
+      width: 100% !important;
+      max-width: 1680px !important;
+      margin-inline: auto !important;
+      padding-inline: clamp(10px, 2.2vw, 36px) !important;
+    }
+    main > section,
+    #view-auditoria,
+    #view-revisao,
+    #view-perfil-auditoria,
+    #view-configuracoes,
+    #view-relatorios {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+    }
+
+    /* O formulário de nova auditoria não deve ficar preso ao max-w-4xl. */
+    #audit-setup-container {
+      width: 100% !important;
+      max-width: none !important;
+      margin-inline: 0 !important;
+    }
+    #audit-setup-container form,
+    #setup-linhas-wrapper,
+    #setup-linhas-grouped-container {
+      width: 100%;
+      min-width: 0;
+    }
+    #setup-linhas-grouped-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+    #setup-linhas-grouped-container > * { min-width: 0; }
+    #setup-area-filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+    #setup-area-filter-tabs button { flex: 0 0 auto; }
+    #setup-line-search { width: 100%; }
+    #setup-selected-lines,
+    #setup-selected-summary { min-width: 0; max-width: 100%; }
+
+    /* Nenhum cartão ou painel deve impor largura mínima ao viewport. */
+    main .bg-white[class*="rounded"],
+    main .rg-card,
+    main .rg-point-card,
+    #audit-setup-container,
+    #audit-execution-container,
+    #rev-history-manager,
+    #view-configuracoes > div {
+      min-width: 0;
+      max-width: 100%;
+    }
+    main .grid { min-width: 0; }
+    main .grid > * { min-width: 0; }
+    main img, main svg { max-width: 100%; }
+    main input, main select, main textarea { min-width: 0; }
+
+    @media (max-width: 639px) {
+      main { padding: 10px 8px 26px !important; }
+      #audit-setup-container {
+        padding: 14px 12px !important;
+        border-radius: 18px !important;
+      }
+      #setup-linhas-wrapper { padding: 12px !important; }
+      #setup-linhas-grouped-container { gap: 10px !important; }
+      #setup-area-filter-tabs { gap: 6px !important; }
+      #setup-area-filter-tabs button { padding-inline: 11px; }
+      #setup-macroarea-group,
+      #setup-tipo-group { width: 100%; }
+      #setup-macroarea-group button,
+      #setup-tipo-group button { min-width: 0; }
+      #setup-selected-counter { white-space: normal; }
+      #audit-execution-container,
+      #rev-history-manager,
+      #view-configuracoes > div { width: 100%; }
+    }
+
+    @media (min-width: 640px) {
+      main { padding: 20px clamp(18px, 2.4vw, 38px) 38px !important; }
+      #audit-setup-container { padding: clamp(22px, 2.4vw, 38px) !important; }
+      #setup-linhas-grouped-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      main { padding: 28px clamp(28px, 3vw, 48px) 48px !important; }
+      #audit-setup-container { padding: 34px 40px !important; }
+      #setup-linhas-grouped-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      #audit-setup-container form { gap: 24px; }
+    }
+
+    @media (min-width: 1500px) {
+      main { max-width: 1760px !important; }
+      #setup-linhas-grouped-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
   </style>
 
   <style id="audit-mobile-followup-fixes">
