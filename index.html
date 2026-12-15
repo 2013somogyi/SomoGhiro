@@ -1397,6 +1397,20 @@
     }
   </style>
 
+
+  <style id="somoghiro-app-startup-guard">
+    /* Evita exibir campos vazios antes da hidratação do formulário. */
+    html:not(.app-ready) main { visibility: hidden !important; }
+    html.app-ready main { visibility: visible; }
+    html:not(.app-ready) body::after {
+      content: "Carregando SomoGhiro Audit...";
+      position: fixed; inset: 50% auto auto 50%; transform: translate(-50%, -50%);
+      z-index: 9999; color: #cbd5e1;
+      font: 700 13px/1.4 system-ui, sans-serif; letter-spacing: .04em;
+      white-space: nowrap;
+    }
+  </style>
+
 </head>
 <body class="min-h-full flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
 
@@ -7453,7 +7467,14 @@
     };
 
     window.addEventListener("DOMContentLoaded", () => {
-      App.init();
+      const initialization = App.init();
+      initialization.catch(error => {
+        console.error("Falha ao inicializar o SomoGhiro Audit:", error);
+        App.showToast("Não foi possível concluir a inicialização. Atualize a página.", "error");
+      }).finally(() => {
+        // Só mostra a tela após preencher campos, botões e recuperar rascunhos.
+        document.documentElement.classList.add("app-ready");
+      });
       document.addEventListener("keydown", (e) => AuditoriaModule.handleKeyboardShortcut(e));
 
       // Salva ao alternar de aba, minimizar ou fechar a página.
