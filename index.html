@@ -772,6 +772,114 @@
       #modal-box .manage-lines-available-list { max-height: 270px; }
     }
   </style>
+
+  <style id="somoghiro-nova-auditoria-redesign">
+    /* Nova Auditoria — identidade visual renovada, sem alterar os IDs ou fluxos do módulo. */
+    #view-auditoria { --audit-accent:#2563eb; --audit-ink:#0f172a; --audit-muted:#64748b; padding-bottom:1.5rem; }
+    #view-auditoria #audit-setup-container {
+      max-width: 980px; overflow:hidden; padding:0; border-radius:24px;
+      border-color:#dbe4f0; box-shadow:0 18px 50px rgba(15,23,42,.08);
+    }
+    .dark #view-auditoria #audit-setup-container { border-color:#26364d; box-shadow:0 18px 50px rgba(0,0,0,.2); }
+    #view-auditoria #audit-setup-container > div:first-child {
+      position:relative; overflow:hidden; padding:30px 32px 26px;
+      color:#fff; border:0; border-bottom:1px solid rgba(255,255,255,.12);
+      background:radial-gradient(ellipse at 90% 0%,rgba(96,165,250,.34),transparent 42%),linear-gradient(120deg,#0b1b36 0%,#153b70 58%,#1d4ed8 100%);
+    }
+    #view-auditoria #audit-setup-container > div:first-child:after {
+      content:""; position:absolute; width:210px; height:210px; right:-70px; bottom:-145px;
+      border:1px solid rgba(255,255,255,.18); border-radius:50%; box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025);
+    }
+    #view-auditoria #audit-setup-container > div:first-child > span {
+      display:inline-flex; align-items:center; gap:8px; padding:6px 11px;
+      border:1px solid rgba(191,219,254,.3); border-radius:999px;
+      color:#dbeafe!important; background:rgba(255,255,255,.1); letter-spacing:.12em;
+    }
+    #view-auditoria #audit-setup-container h2 { color:#fff; font-size:clamp(1.55rem,3vw,2rem); letter-spacing:-.035em; margin-top:12px; }
+    #view-auditoria #audit-setup-container > div:first-child p { color:#dbeafe!important; max-width:650px; line-height:1.65; }
+    #view-auditoria #form-audit-setup { padding:26px 32px 30px; margin:0; }
+    #view-auditoria #form-audit-setup > .grid { gap:18px; }
+    #view-auditoria #form-audit-setup label {
+      color:#334155!important; font-size:11px; letter-spacing:.1em; font-weight:800;
+    }
+    .dark #view-auditoria #form-audit-setup label { color:#cbd5e1!important; }
+    #view-auditoria #setup-macroarea-group, #view-auditoria #setup-tipo-group { gap:10px; }
+    #view-auditoria #setup-macroarea-group button, #view-auditoria #setup-tipo-group button {
+      min-height:54px; border-radius:14px!important; padding:12px 13px!important;
+      border:1px solid #dbe4f0!important; background:#f8fafc!important; color:#334155!important;
+      font-weight:750!important; box-shadow:none!important; transition:all .18s ease;
+    }
+    #view-auditoria #setup-macroarea-group button:hover, #view-auditoria #setup-tipo-group button:hover {
+      border-color:#93c5fd!important; background:#eff6ff!important; transform:translateY(-1px);
+    }
+    #view-auditoria #setup-macroarea-group button[aria-pressed="true"],
+    #view-auditoria #setup-tipo-group button[aria-pressed="true"],
+    #view-auditoria #setup-macroarea-group button.active,
+    #view-auditoria #setup-tipo-group button.active {
+      color:#1d4ed8!important; border-color:#3b82f6!important; background:#eff6ff!important;
+      box-shadow:inset 0 0 0 1px #3b82f6!important;
+    }
+    .dark #view-auditoria #setup-macroarea-group button, .dark #view-auditoria #setup-tipo-group button {
+      color:#dbeafe!important; border-color:#334155!important; background:#172337!important;
+    }
+    .dark #view-auditoria #setup-macroarea-group button[aria-pressed="true"],
+    .dark #view-auditoria #setup-tipo-group button[aria-pressed="true"],
+    .dark #view-auditoria #setup-macroarea-group button.active,
+    .dark #view-auditoria #setup-tipo-group button.active { background:#172f52!important; color:#bfdbfe!important; border-color:#60a5fa!important; }
+    #view-auditoria #form-audit-setup input:not([type="hidden"]),
+    #view-auditoria #form-audit-setup select {
+      min-height:48px; border-radius:13px!important; border-color:#d5dfec!important;
+      background-color:#fff!important; color:#0f172a!important; padding:11px 14px!important;
+      box-shadow:0 1px 2px rgba(15,23,42,.03); transition:border-color .18s,box-shadow .18s;
+    }
+    #view-auditoria #form-audit-setup input:focus, #view-auditoria #form-audit-setup select:focus {
+      border-color:#3b82f6!important; box-shadow:0 0 0 4px rgba(59,130,246,.13)!important; outline:0;
+    }
+    .dark #view-auditoria #form-audit-setup input:not([type="hidden"]),
+    .dark #view-auditoria #form-audit-setup select { color:#e2e8f0!important; background:#111d30!important; border-color:#334155!important; }
+    #view-auditoria #setup-linhas-wrapper {
+      padding:22px!important; border-radius:18px!important; border-color:#dbe4f0!important;
+      background:linear-gradient(145deg,#f8fafc,#f1f5f9)!important;
+    }
+    .dark #view-auditoria #setup-linhas-wrapper { background:linear-gradient(145deg,#111d30,#172337)!important; border-color:#334155!important; }
+    #view-auditoria #setup-selected-counter { padding:5px 10px; background:#1d4ed8!important; box-shadow:0 3px 10px rgba(37,99,235,.2); }
+    #view-auditoria #setup-linhas-wrapper button { border-radius:10px; }
+    #view-auditoria #setup-line-search { min-height:42px!important; padding-left:34px!important; }
+    #view-auditoria #setup-area-filter-tabs button {
+      border-radius:999px!important; padding:7px 12px!important; font-weight:750!important;
+    }
+    #view-auditoria #setup-linhas-grouped-container > div {
+      border:1px solid #dbe4f0; border-radius:14px; overflow:hidden; background:#fff;
+    }
+    .dark #view-auditoria #setup-linhas-grouped-container > div { background:#111d30; border-color:#334155; }
+    #view-auditoria #setup-checklist-preview {
+      padding:20px 22px!important; border-radius:17px!important; border-color:#bfdbfe!important;
+      background:linear-gradient(110deg,#eff6ff,#f8fbff)!important;
+    }
+    .dark #view-auditoria #setup-checklist-preview { background:linear-gradient(110deg,#142b49,#172337)!important; border-color:#315783!important; }
+    #view-auditoria #setup-checklist-preview button {
+      min-height:50px; border-radius:13px!important; padding:13px 22px!important;
+      box-shadow:0 7px 18px rgba(37,99,235,.22)!important;
+    }
+    #view-auditoria #audit-execution-container > div:first-child,
+    #view-auditoria #active-question-card {
+      border-radius:20px; border-color:#dbe4f0; box-shadow:0 12px 34px rgba(15,23,42,.06);
+    }
+    .dark #view-auditoria #audit-execution-container > div:first-child,
+    .dark #view-auditoria #active-question-card { border-color:#26364d; }
+    #view-auditoria #question-map-pills button { border-radius:9px!important; min-width:34px; }
+    #view-auditoria #btn-prev-question, #view-auditoria #btn-next-question { border-radius:13px!important; }
+    @media(max-width:640px) {
+      #view-auditoria #audit-setup-container { border-radius:18px; }
+      #view-auditoria #audit-setup-container > div:first-child { padding:23px 20px 21px; }
+      #view-auditoria #form-audit-setup { padding:20px 16px 22px; }
+      #view-auditoria #setup-linhas-wrapper { padding:15px!important; }
+      #view-auditoria #setup-checklist-preview { padding:16px!important; }
+      #view-auditoria #setup-checklist-preview button { width:100%; }
+    }
+    @media(prefers-reduced-motion:reduce) { #view-auditoria * { transition:none!important; } }
+  </style>
+
 </head>
 <body class="min-h-full flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
 
