@@ -880,6 +880,83 @@
     @media(prefers-reduced-motion:reduce) { #view-auditoria * { transition:none!important; } }
   </style>
 
+
+  <style id="somoghiro-line-selector-ux">
+    #view-auditoria #setup-linhas-wrapper { padding:22px!important; border-radius:20px!important; background:linear-gradient(145deg,#f8faff,#f1f5fb)!important; border-color:#dce5f2!important; }
+    .dark #view-auditoria #setup-linhas-wrapper { background:linear-gradient(145deg,#101b2e,#142239)!important; border-color:#2b3b53!important; }
+    #view-auditoria #setup-linhas-wrapper > div:first-child { align-items:flex-start; }
+    #view-auditoria .audit-global-action { min-height:38px; padding:8px 12px; border:1px solid #d7e0ed; border-radius:10px; background:#fff; color:#334155; font-size:12px; font-weight:800; transition:all .16s ease; }
+    #view-auditoria .audit-global-action:hover { border-color:#8eabed; background:#eff6ff; color:#1d4ed8; }
+    #view-auditoria .audit-global-action.primary { color:#fff; border-color:#2455d8; background:#2455d8; box-shadow:0 5px 12px rgba(37,99,235,.18); }
+    #view-auditoria .audit-global-action.primary:hover { background:#1d4ed8; }
+    #view-auditoria .audit-global-action.danger { color:#b42318; background:#fff; border-color:#f0c9c6; }
+    #view-auditoria .audit-search-clear { position:absolute; right:8px; top:50%; transform:translateY(-50%); width:28px; min-height:28px; height:28px; padding:0; border:0; border-radius:8px; background:transparent; color:#64748b; font-size:21px; line-height:1; }
+    #view-auditoria .audit-selection-summary { margin:2px 0 14px; padding:15px; border:1px solid #cbdaf7; border-radius:15px; background:#edf4ff; }
+    .dark #view-auditoria .audit-selection-summary { background:#142847; border-color:#2d4c79; }
+    #view-auditoria .audit-selection-summary-top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    #view-auditoria .audit-selection-summary-top > div { display:flex; flex-direction:column; gap:2px; }
+    #view-auditoria .audit-selection-summary-top strong { color:#173b80; font-size:13px; font-weight:900; }
+    #view-auditoria .audit-selection-summary-top span { color:#61728e; font-size:11px; }
+    .dark #view-auditoria .audit-selection-summary-top strong { color:#dbeafe; }
+    .dark #view-auditoria .audit-selection-summary-top span { color:#a9bddb; }
+    #view-auditoria .audit-clear-selection { min-height:32px; padding:6px 10px; border:1px solid #f1c7c4; border-radius:9px; background:#fff; color:#b42318; font-size:11px; font-weight:800; }
+    #view-auditoria .audit-selected-chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:11px; }
+    #view-auditoria .audit-selected-chip { display:inline-flex; align-items:center; gap:7px; min-height:36px; padding:4px 5px 4px 10px; border:1px solid #c6d7f5; border-radius:10px; background:#fff; }
+    #view-auditoria .audit-selected-chip-label { display:flex; align-items:center; gap:7px; color:#1e40af; font-size:12px; font-weight:900; }
+    #view-auditoria .audit-selected-chip-label small { color:#64748b; font-size:10px; font-weight:600; }
+    #view-auditoria .audit-selected-chip button { width:24px; min-height:24px; height:24px; padding:0; border:0; border-radius:7px; background:#eff4fc; color:#475569; font-size:17px; line-height:1; }
+    #view-auditoria .audit-selected-chip button:hover { background:#fee2e2; color:#b91c1c; }
+    .dark #view-auditoria .audit-selected-chip { background:#1c3150; border-color:#38577f; }
+    .dark #view-auditoria .audit-selected-chip-label { color:#dbeafe; }
+    .dark #view-auditoria .audit-selected-chip-label small { color:#a9bddb; }
+    .dark #view-auditoria .audit-selected-chip button { background:#294263; color:#dbeafe; }
+    #view-auditoria .audit-selection-empty { margin:9px 0 0; color:#64748b; font-size:12px; }
+    #view-auditoria .audit-results-label { margin:0 0 10px; color:#52637d; font-size:11px; font-weight:800; }
+    #view-auditoria .audit-area-card { margin-top:11px; padding:14px; border:1px solid #dce5f0; border-radius:15px; background:#fff; box-shadow:0 2px 7px rgba(15,23,42,.025); }
+    .dark #view-auditoria .audit-area-card { background:#101b2e; border-color:#30415a; }
+    #view-auditoria .audit-area-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid #edf1f6; }
+    .dark #view-auditoria .audit-area-heading { border-color:#2a394f; }
+    #view-auditoria .audit-area-title-wrap { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+    #view-auditoria .audit-area-title { color:#1e293b; font-size:13px; font-weight:900; }
+    .dark #view-auditoria .audit-area-title { color:#f1f5f9; }
+    #view-auditoria .audit-area-count { color:#64748b; font-size:11px; font-weight:700; }
+    #view-auditoria .audit-area-partial, #view-auditoria .audit-area-complete { padding:2px 7px; border-radius:999px; background:#fff7ed; color:#c2410c; font-size:9px; font-weight:900; text-transform:uppercase; letter-spacing:.05em; }
+    #view-auditoria .audit-area-complete { background:#dcfce7; color:#15803d; }
+    .dark #view-auditoria .audit-area-partial { background:#422b1c; color:#fdba74; }
+    .dark #view-auditoria .audit-area-complete { background:#123b2c; color:#86efac; }
+    #view-auditoria .audit-area-actions { display:flex; flex-wrap:wrap; gap:6px; }
+    #view-auditoria .audit-area-action { min-height:32px; padding:6px 9px; border:1px solid #c9d9f6; border-radius:8px; background:#eff6ff; color:#1d4ed8; font-size:10px; font-weight:850; }
+    #view-auditoria .audit-area-action.secondary { background:#fff; border-color:#dbe3ed; color:#475569; }
+    .dark #view-auditoria .audit-area-action { background:#18345a; border-color:#315783; color:#bfdbfe; }
+    .dark #view-auditoria .audit-area-action.secondary { background:#172337; border-color:#3a4b63; color:#cbd5e1; }
+    #view-auditoria .audit-line-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(82px,1fr)); gap:8px; padding-top:12px; }
+    #view-auditoria .audit-line-option { display:flex; align-items:center; justify-content:center; gap:7px; min-height:46px; padding:8px 9px; border:1px solid #dce4ef; border-radius:11px; background:#f8fafc; color:#334155; font-size:12px; font-weight:850; transition:all .15s ease; }
+    #view-auditoria .audit-line-option:hover { border-color:#8eabed; background:#eff6ff; color:#1d4ed8; transform:translateY(-1px); }
+    #view-auditoria .audit-line-option.is-selected { border-color:#3568e8; background:#eaf1ff; color:#1d4ed8; box-shadow:inset 0 0 0 1px #3568e8; }
+    #view-auditoria .audit-line-check { display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; flex:0 0 17px; border:1.5px solid #b9c6d8; border-radius:5px; color:#fff; }
+    #view-auditoria .audit-line-check svg { width:14px; height:14px; }
+    #view-auditoria .audit-line-option.is-selected .audit-line-check { border-color:#3568e8; background:#3568e8; }
+    .dark #view-auditoria .audit-line-option { background:#172337; border-color:#34465f; color:#dbe5f3; }
+    .dark #view-auditoria .audit-line-option.is-selected { background:#19365f; border-color:#6690f5; color:#dbeafe; box-shadow:inset 0 0 0 1px #6690f5; }
+    .dark #view-auditoria .audit-line-option.is-selected .audit-line-check { background:#4777e8; border-color:#4777e8; }
+    #view-auditoria .audit-no-results { display:flex; flex-direction:column; align-items:center; gap:6px; padding:28px 12px; border:1px dashed #cbd5e1; border-radius:14px; color:#64748b; text-align:center; }
+    #view-auditoria .audit-no-results strong { color:#334155; font-size:13px; }
+    #view-auditoria .audit-no-results span { font-size:11px; }
+    #view-auditoria .audit-no-results button { min-height:34px; margin-top:5px; padding:6px 11px; border:1px solid #cbdaf7; border-radius:9px; background:#eff6ff; color:#1d4ed8; font-size:11px; font-weight:800; }
+    @media(max-width:640px) {
+      #view-auditoria #setup-linhas-wrapper { padding:14px!important; }
+      #view-auditoria .audit-area-card { padding:11px; }
+      #view-auditoria .audit-area-heading { align-items:flex-start; }
+      #view-auditoria .audit-area-actions { width:100%; }
+      #view-auditoria .audit-area-actions button { flex:1; }
+      #view-auditoria .audit-line-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+      #view-auditoria .audit-line-option { min-height:46px; padding:7px 5px; }
+      #view-auditoria .audit-selected-chip-label { gap:5px; }
+      #view-auditoria .audit-selected-chip-label small { display:none; }
+    }
+    @media(prefers-reduced-motion:reduce) { #view-auditoria .audit-line-option, #view-auditoria .audit-global-action { transition:none; } }
+  </style>
+
 </head>
 <body class="min-h-full flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
 
@@ -3830,52 +3907,126 @@
         this.renderMultiAreaLines();
       },
 
-      renderMultiAreaLines() {
-        const container = document.getElementById("setup-linhas-grouped-container");
-        const counterBadge = document.getElementById("setup-selected-counter");
+      getVisibleLineGroups() {
         const searchTerm = (document.getElementById("setup-line-search")?.value || "").trim().toLowerCase();
-
-        counterBadge.textContent = `${this.selectedLinesSet.size} selecionada${this.selectedLinesSet.size === 1 ? "" : "s"}`;
-
         const fabricaAreas = AppState.config.areasOperacionais.filter(a => a.macroarea === "Fabrica");
         const visibleAreas = this.areaFilterTab === "ALL"
           ? fabricaAreas
           : fabricaAreas.filter(a => a.id === this.areaFilterTab);
+        return visibleAreas.map(area => {
+          const areaMatches = !!searchTerm && area.nome.toLowerCase().includes(searchTerm);
+          const linhas = area.linhas.filter(linha => !searchTerm || areaMatches || linha.toLowerCase().includes(searchTerm));
+          return { area, linhas };
+        }).filter(group => group.linhas.length > 0);
+      },
 
-        container.innerHTML = visibleAreas.map(area => {
-          const filteredLines = area.linhas.filter(l => l.toLowerCase().includes(searchTerm));
-          if (filteredLines.length === 0) return "";
+      toggleVisibleLines(selectAll = true) {
+        this.getVisibleLineGroups().forEach(({ linhas }) => {
+          linhas.forEach(linha => {
+            if (selectAll) this.selectedLinesSet.add(linha);
+            else this.selectedLinesSet.delete(linha);
+          });
+        });
+        this.renderAreaFilterTabs();
+        this.renderMultiAreaLines();
+      },
 
-          const selectedInArea = area.linhas.filter(l => this.selectedLinesSet.has(l)).length;
-          const allSelected = selectedInArea === area.linhas.length;
+      toggleVisibleAreaLines(areaId, selectAll = true) {
+        const group = this.getVisibleLineGroups().find(item => item.area.id === areaId);
+        if (!group) return;
+        group.linhas.forEach(linha => {
+          if (selectAll) this.selectedLinesSet.add(linha);
+          else this.selectedLinesSet.delete(linha);
+        });
+        this.renderAreaFilterTabs();
+        this.renderMultiAreaLines();
+      },
 
+      removeSelectedLine(linha) {
+        this.selectedLinesSet.delete(linha);
+        this.renderAreaFilterTabs();
+        this.renderMultiAreaLines();
+      },
+
+      clearLineSearch() {
+        const input = document.getElementById("setup-line-search");
+        if (input) input.value = "";
+        this.renderMultiAreaLines();
+        input?.focus();
+      },
+
+      renderMultiAreaLines() {
+        const container = document.getElementById("setup-linhas-grouped-container");
+        const counterBadge = document.getElementById("setup-selected-counter");
+        if (!container || !counterBadge) return;
+
+        const groups = this.getVisibleLineGroups();
+        const selectedCount = this.selectedLinesSet.size;
+        const visibleLines = groups.flatMap(group => group.linhas);
+        const selectedVisibleCount = visibleLines.filter(linha => this.selectedLinesSet.has(linha)).length;
+        const searchTerm = (document.getElementById("setup-line-search")?.value || "").trim();
+
+        counterBadge.textContent = `${selectedCount} selecionada${selectedCount === 1 ? "" : "s"}`;
+        counterBadge.setAttribute("aria-label", `${selectedCount} linhas selecionadas`);
+
+        const selectedChips = selectedCount
+          ? [...this.selectedLinesSet].map(linha => {
+              const area = AppState.config.areasOperacionais.find(a => a.macroarea === "Fabrica" && a.linhas.includes(linha));
+              return `<span class="audit-selected-chip">
+                <span class="audit-selected-chip-label">${escapeHTML(linha)}<small>${escapeHTML(area?.nome || "Área")}</small></span>
+                <button type="button" onclick="AuditoriaModule.removeSelectedLine(decodeURIComponent('${encodeInlineArgument(linha)}'))" aria-label="Remover linha ${escapeHTML(linha)}" title="Remover linha">×</button>
+              </span>`;
+            }).join("")
+          : `<p class="audit-selection-empty">Nenhuma linha selecionada. Escolha uma ou mais linhas abaixo.</p>`;
+
+        const groupsHtml = groups.map(({ area, linhas }) => {
+          const selectedInArea = area.linhas.filter(linha => this.selectedLinesSet.has(linha)).length;
+          const selectedVisible = linhas.filter(linha => this.selectedLinesSet.has(linha)).length;
+          const allVisibleSelected = linhas.length > 0 && selectedVisible === linhas.length;
+          const allAreaSelected = selectedInArea === area.linhas.length;
+          const partial = selectedInArea > 0 && !allAreaSelected;
           return `
-            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 p-3.5 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                <div class="flex items-center gap-2">
-                  <span class="font-extrabold text-sm text-slate-800 dark:text-slate-100">${escapeHTML(area.nome)}</span>
-                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">(${selectedInArea}/${area.linhas.length})</span>
+            <section class="audit-area-card" aria-label="Área ${escapeHTML(area.nome)}">
+              <div class="audit-area-heading">
+                <div class="audit-area-title-wrap">
+                  <span class="audit-area-title">${escapeHTML(area.nome)}</span>
+                  <span class="audit-area-count">${selectedInArea} de ${area.linhas.length} selecionadas</span>
+                  ${partial ? '<span class="audit-area-partial">Parcial</span>' : allAreaSelected ? '<span class="audit-area-complete">Completa</span>' : ""}
                 </div>
-                <div class="flex items-center gap-2 text-xs">
-                  <button type="button" onclick="AuditoriaModule.toggleAreaLines(decodeURIComponent('${encodeInlineArgument(area.id)}'), ${!allSelected})"
-                    class="font-bold ${allSelected ? "text-slate-500 hover:text-rose-600" : "text-blue-600 dark:text-blue-400 hover:underline"}">
-                    ${allSelected ? "Desmarcar área" : `Todas de ${escapeHTML(area.nome)}`}
+                <div class="audit-area-actions">
+                  <button type="button" onclick="AuditoriaModule.toggleVisibleAreaLines(decodeURIComponent('${encodeInlineArgument(area.id)}'), ${!allVisibleSelected})" class="audit-area-action">
+                    ${allVisibleSelected ? "Desmarcar exibidas" : `Selecionar ${linhas.length === area.linhas.length ? "todas" : "exibidas"}`}
+                  </button>
+                  <button type="button" onclick="AuditoriaModule.toggleAreaLines(decodeURIComponent('${encodeInlineArgument(area.id)}'), ${!allAreaSelected})" class="audit-area-action secondary">
+                    ${allAreaSelected ? "Limpar área" : "Área inteira"}
                   </button>
                 </div>
               </div>
-              <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-2">
-                ${filteredLines.map(linha => {
+              <div class="audit-line-grid">
+                ${linhas.map(linha => {
                   const checked = this.selectedLinesSet.has(linha);
                   return `
-                    <button type="button" onclick="AuditoriaModule.toggleSingleLine(decodeURIComponent('${encodeInlineArgument(linha)}'))"
-                      class="py-2 px-2 rounded-lg border text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 select-none ${checked ? "bg-blue-600 text-white border-blue-600 shadow-sm" : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-blue-400"}">
+                    <button type="button" role="checkbox" aria-checked="${checked}" aria-pressed="${checked}"
+                      onclick="AuditoriaModule.toggleSingleLine(decodeURIComponent('${encodeInlineArgument(linha)}'))"
+                      class="audit-line-option ${checked ? "is-selected" : ""}">
+                      <span class="audit-line-check" aria-hidden="true">${checked ? '<svg viewBox="0 0 20 20" fill="none"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ""}</span>
                       <span>${escapeHTML(linha)}</span>
-                      ${checked ? `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>` : ""}
                     </button>`;
                 }).join("")}
               </div>
-            </div>`;
-        }).join("") || `<p class="text-sm text-slate-500 text-center py-4">Nenhuma linha encontrada para "${escapeHTML(searchTerm)}".</p>`;
+            </section>`;
+        }).join("");
+
+        container.innerHTML = `
+          <div class="audit-selection-summary">
+            <div class="audit-selection-summary-top">
+              <div><strong>Linhas selecionadas</strong><span>${selectedCount} no total • ${selectedVisibleCount} nesta visualização</span></div>
+              ${selectedCount ? '<button type="button" class="audit-clear-selection" onclick="AuditoriaModule.selectAllGlobalLines(false)">Limpar seleção</button>' : ""}
+            </div>
+            <div class="audit-selected-chips">${selectedChips}</div>
+          </div>
+          ${searchTerm ? `<p class="audit-results-label">${visibleLines.length} resultado(s) para “${escapeHTML(searchTerm)}”</p>` : ""}
+          ${groupsHtml || `<div class="audit-no-results"><strong>Nenhuma linha encontrada</strong><span>Tente outro código ou nome de área.</span><button type="button" onclick="AuditoriaModule.clearLineSearch()">Limpar busca</button></div>`}`;
       },
 
       updateChecklistPreview() {
