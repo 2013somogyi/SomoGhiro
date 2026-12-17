@@ -7226,9 +7226,8 @@
 
       async init() {
         this.applyTheme(AppState.theme);
-        // Checklists, questões e critérios vêm do Supabase; não existe mais cópia JSON local.
-        await SupabaseChecklistModule.initialize();
-        await TicketRoutingModule.loadFromDatabase();
+
+        // Restaura primeiro os dados locais; a interface não deve depender da rede.
         AppState.auditHistory = await AuditHistoryStore.list();
         this.scheduleArchiveRetentionCleanup();
         AuditoriaModule.initSetupForm();
@@ -7262,6 +7261,20 @@
           const badge = document.getElementById("nav-badge-anomalias");
           if (badge && !AppState.audit) badge.classList.add("hidden");
         }
+
+        // Consultas externas acontecem em segundo plano para não bloquear os botões da tela inicial.
+        SupabaseChecklistModule.initialize()
+          .then(() => {
+            AuditoriaModule.updateChecklistPreview();
+            if (this.currentView === "configuracoes") ConfiguracoesModule.render();
+          })
+          .catch(error => console.error("Falha ao carregar checklists em segundo plano:", error));
+
+        TicketRoutingModule.loadFromDatabase()
+          .then(() => {
+            if (this.currentView === "configuracoes") ConfiguracoesModule.renderRoutingSettings();
+          })
+          .catch(error => console.error("Falha ao carregar regras ITSM em segundo plano:", error));
       },
 
       openDrawer() {
