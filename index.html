@@ -4259,21 +4259,27 @@
         document.getElementById("setup-macroarea").value = this.selectedMacro;
         macroContainer.innerHTML = AppState.config.macroareas.map(m => {
           const active = m.id === this.selectedMacro;
-          return `<button type="button" onclick="AuditoriaModule.selectMacro(decodeURIComponent('${encodeInlineArgument(m.id)}'))"
+          return `<button type="button" data-macro-id="${escapeHTML(m.id)}" aria-pressed="${active ? "true" : "false"}"
             class="py-3.5 px-4 rounded-xl border text-base font-bold transition flex items-center justify-center gap-2 ${active ? "bg-blue-600 text-white border-blue-600 shadow-sm" : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700"}">
             <span>${escapeHTML(m.nome)}</span>
           </button>`;
         }).join("");
+        macroContainer.querySelectorAll("[data-macro-id]").forEach(button => {
+          button.addEventListener("click", () => this.selectMacro(button.dataset.macroId));
+        });
 
         const tipoContainer = document.getElementById("setup-tipo-group");
         document.getElementById("setup-tipo").value = this.selectedTipo;
         tipoContainer.innerHTML = AppState.config.tiposAuditoria.map(t => {
           const active = t.id === this.selectedTipo;
-          return `<button type="button" onclick="AuditoriaModule.selectTipo(decodeURIComponent('${encodeInlineArgument(t.id)}'))"
+          return `<button type="button" data-tipo-id="${escapeHTML(t.id)}" aria-pressed="${active ? "true" : "false"}"
             class="py-3.5 px-2 rounded-xl border text-sm font-bold transition text-center ${active ? "bg-slate-900 dark:bg-blue-600 text-white border-slate-900 dark:border-blue-600 shadow-sm" : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700"}">
             ${escapeHTML(t.nome)}
           </button>`;
         }).join("");
+        tipoContainer.querySelectorAll("[data-tipo-id]").forEach(button => {
+          button.addEventListener("click", () => this.selectTipo(button.dataset.tipoId));
+        });
       },
 
       selectMacro(macroId) {
